@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 04 — Salon booking concept</title>
+<meta name="description" content="An anonymized interactive salon appointment case study with synthetic demonstration data.">
+<style>
+:root{--ink:#30242e;--muted:#735f6e;--accent:#a72c65;--accent-dark:#8c1f51;--paper:#fdf8fa;--line:#eadbe2;--pale:#f6e8ed;--white:#fff;--green:#316c4b;--green-bg:#e8f4eb;--amber:#805913;--amber-bg:#fff0d6;--shadow:0 12px 40px #5f264812;--display:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d783a9;outline-offset:3px}a{color:inherit}a.skip{position:absolute;left:1rem;top:-150px;background:#fff;padding:1rem;z-index:20}a.skip:focus{top:1rem}.demo-note{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:.04em}.demo-note span{color:#f4c9d9}.site-header{position:sticky;top:0;z-index:5;background:#fffefaed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:auto;padding:16px 28px}.brand{display:flex;align-items:center;gap:10px;font:26px/1 var(--display);letter-spacing:-.03em}.brand small{font:10px system-ui;letter-spacing:.17em;color:var(--accent);display:block;margin-top:3px}.mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;color:white;background:var(--accent);font:23px var(--display)}.view-switch{display:flex;gap:4px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:100px}.view-switch button{border:0;border-radius:99px;background:transparent;color:var(--muted);padding:10px 17px;font-size:13px;font-weight:650;white-space:nowrap}.view-switch button[aria-pressed=true]{background:var(--ink);color:white}.hero{max-width:1180px;margin:27px auto 0;padding:0 28px}.hero-inner{position:relative;overflow:hidden;padding:clamp(38px,6vw,78px) clamp(27px,6vw,70px);border-radius:24px;background:linear-gradient(112deg,#f9eeef 5%,#f1dae3 100%);isolation:isolate;min-height:290px;display:flex;align-items:center}.hero-inner:after,.hero-inner:before{content:"";position:absolute;z-index:-1;width:340px;height:390px;border:1px solid #ae47774d;border-radius:45% 55% 40% 60%;right:-30px;top:-42px;transform:rotate(30deg)}.hero-inner:after{width:290px;height:330px;right:4px;top:-9px;box-shadow:16px 16px 0 -15px #ae47774d,34px 34px 0 -33px #ae47774d,53px 53px 0 -52px #ae47774d,72px 72px 0 -71px #ae47774d}.tag{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:750;text-transform:uppercase}.hero h1{font:clamp(42px,6.6vw,78px)/.98 var(--display);letter-spacing:-.055em;font-weight:400;margin:16px 0 20px;max-width:680px}.hero p{color:var(--muted);max-width:505px;font-size:17px;margin:0}.hero .stamp{position:absolute;right:52px;bottom:40px;width:98px;height:98px;border:1px solid #a72c6575;border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--accent);font:12px/1.3 var(--display);transform:rotate(-12deg)}.container{max-width:1180px;margin:0 auto;padding:36px 28px 72px}.section-title{font:clamp(28px,4vw,36px)/1.12 var(--display);margin:7px 0 4px;letter-spacing:-.025em;font-weight:400}.subtle{color:var(--muted);margin:3px 0 15px}.steps{display:flex;align-items:center;gap:12px;margin:0 0 25px}.steps span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--muted)}.steps strong{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:var(--accent);background:var(--pale)}.steps i{display:block;width:60px;height:1px;background:var(--line)}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:22px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.card+.card{margin-top:20px}.card h2,.card h3{margin:0 0 6px;font:27px/1.2 var(--display);font-weight:400;letter-spacing:-.02em}.card h3{font-size:22px}.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.service{border:1px solid var(--line);border-radius:14px;text-align:left;background:#fffafb;color:var(--ink);padding:16px 14px;min-height:115px;position:relative;transition:background .16s}.service[aria-pressed=true]{border:2px solid var(--accent);padding:15px 13px;background:var(--pale)}.service strong{display:block;font:19px/1.2 var(--display);font-weight:500;max-width:130px}.service small{display:block;color:var(--muted);margin:9px 0 0;font-size:12px}.service b{display:block;color:var(--accent);margin-top:6px;font-size:13px}.calendar-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:19px}.calendar-header b{font-size:14px}.calendar-buttons{display:flex;gap:8px}.nav-button{border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--accent);width:38px;height:38px;font-size:23px;line-height:1}.nav-button:disabled{opacity:.35}.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:15px}.date{background:var(--paper);border:1px solid var(--line);border-radius:10px;height:61px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font-weight:700;font-size:18px;line-height:1.15}.date small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}.date[aria-pressed=true],.time[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.date[aria-pressed=true] small{color:white}.date:disabled,.time:disabled{color:#877e85;border-style:dashed;background:#f4f0f3;text-decoration:line-through}.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 8px}.time{min-height:42px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--paper);font-weight:650}.note{font-size:12px;color:var(--muted);margin:10px 0 0}.summary{position:sticky;top:100px}.selection{background:var(--pale);border-radius:12px;padding:17px;margin:18px 0}.selection span{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:800}.selection strong{font:21px var(--display);font-weight:400;display:block;margin-top:6px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:11px 0;font-size:14px}.row span{color:var(--muted)}.row strong{text-align:right;font-size:15px}.hr{height:1px;background:var(--line);margin:18px 0}.summary label,.admin-label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);padding:11px 12px;margin-bottom:14px}.btn{display:block;width:100%;border:0;background:var(--accent);border-radius:11px;padding:13px 15px;color:white;font-weight:750;transition:background .2s}.btn:hover:not(:disabled){background:var(--accent-dark)}.btn:disabled{opacity:.48}.btn-secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 14px;border-radius:10px;font-weight:700}.confirmation{padding:15px;background:var(--green-bg);color:var(--green);border-radius:12px;margin-top:14px;font-size:14px}.confirmation strong{display:block;margin-bottom:4px}.confirmation button{margin-top:10px}.status-live{min-height:20px;font-size:13px;color:var(--muted);margin-top:9px}.admin{max-width:1180px;margin:0 auto;padding:28px 28px 72px}.workspace{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:195px 1fr}.sidebar{background:var(--ink);color:white;padding:25px 20px}.sidebar .tag{color:#e7aac7}.sidebar h2{font:25px var(--display);letter-spacing:-.03em;margin:8px 0 25px}.sidebar p{font-size:13px;color:#e3cdd9}.sidebar hr{border:0;border-top:1px solid #634c5d;margin:26px 0 15px}.side-button{display:block;width:100%;text-align:left;background:#5d3b52;border:0;color:#fff;border-radius:9px;padding:12px;font-weight:750;font-size:13px}.workspace-main{background:#fbf6f8;padding:26px;min-width:0}.admin-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.admin-header h1{font:35px var(--display);font-weight:400;letter-spacing:-.04em;margin:3px 0}.admin-header p{margin:0;font-size:13px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.metric{border:1px solid var(--line);background:white;border-radius:13px;padding:14px 15px}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:650}.metric strong{display:block;font:33px/1.35 var(--display);font-weight:400}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}.controls div{flex:1;min-width:135px}.controls .field{margin-bottom:0}.table-card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;overflow:hidden}.table-card h2{font:26px var(--display);margin:0 0 3px}.schedule{margin-top:12px;display:grid;gap:8px}.appointment{display:grid;grid-template-columns:60px 1fr 100px auto;gap:11px;align-items:center;padding:12px 9px;border-bottom:1px solid var(--line);min-height:62px}.appointment:last-child{border:0}.appointment time{color:var(--muted);font-size:13px;font-weight:700}.appointment strong{display:block;font-size:14px}.appointment small{display:block;color:var(--muted);font-size:12px}.pill{display:inline-block;font-size:11px;font-weight:750;border-radius:15px;padding:4px 8px;text-align:center;background:var(--pale);color:var(--accent);white-space:nowrap}.pill.Confirmed{color:var(--green);background:var(--green-bg)}.pill.Pending{color:var(--amber);background:var(--amber-bg)}.pill.Completed{color:#605665;background:#ede9ec}.pill.Cancelled{color:#884052;background:#fbe2e4}.appointment label{font-size:10px;color:var(--muted);display:block}.appointment select{border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:5px;font-size:12px;max-width:100%}.empty{padding:25px;font-size:14px;color:var(--muted);text-align:center}.reset{font-size:13px;background:transparent;border:0;color:var(--accent);text-decoration:underline;padding:4px;white-space:nowrap}.footer{border-top:1px solid var(--line);padding:18px 28px;text-align:center;color:var(--muted);font-size:12px;background:white}.footer strong{color:var(--ink);font-weight:700}.hidden,[hidden]{display:none!important}
+@media(min-width:1500px){.hero,.container,.nav,.admin{max-width:1250px}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.summary{position:static}.hero .stamp{display:none}.workspace{grid-template-columns:1fr}.sidebar{padding:15px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sidebar h2{margin:0;font-size:22px}.sidebar p,.sidebar hr,.side-button{display:none}.workspace-main{padding:18px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.site-header .nav{padding:12px 13px;gap:8px;flex-wrap:wrap}.brand{font-size:21px}.brand small{font-size:9px}.mark{width:31px;height:31px;font-size:19px}.view-switch button{padding:8px 10px;font-size:11px}.hero{padding:0 12px;margin-top:12px}.hero-inner{border-radius:16px;padding:31px 20px;min-height:236px}.hero h1{font-size:46px}.hero p{font-size:14px}.hero-inner:after,.hero-inner:before{opacity:.45;right:-150px}.container,.admin{padding:24px 12px 40px}.card{padding:17px;border-radius:15px}.services{grid-template-columns:1fr;gap:7px}.service{padding:12px 14px;min-height:unset}.service strong{font-size:18px;max-width:70%}.service small{margin-top:5px}.service b{position:absolute;right:14px;top:12px}.service[aria-pressed=true]{padding:11px 13px}.steps{gap:7px;flex-wrap:wrap}.steps i{width:15px}.steps span{font-size:11px}.steps strong{width:23px;height:23px}.dates{gap:4px}.date{height:56px;font-size:15px;min-width:0}.date small{font-size:10px}.slots{grid-template-columns:repeat(2,1fr)}.workspace-main{padding:13px}.admin-header{flex-wrap:wrap}.metric{padding:12px}.metric strong{font-size:29px}.table-card{padding:12px}.appointment{grid-template-columns:50px 1fr 90px;gap:7px}.appointment select{width:100%}.appointment .action{grid-column:2/4}.appointment .pill{font-size:10px}.row strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-note">Anonymized interactive demo <span>• Synthetic content only •</span> no real bookings or payments</div>
+<header class="site-header"><nav class="nav" aria-label="Demo views">
+<div class="brand"><div class="mark" aria-hidden="true">a.</div><div>Atelier 04<small>FICTIONAL SALON</small></div></div>
+<div class="view-switch"><button id="bookingTab" type="button" aria-pressed="true" aria-controls="bookingView">Book a visit</button><button id="staffTab" type="button" aria-pressed="false" aria-controls="staffView">Staff workspace</button></div>
+</nav></header>
+<main id="main">
+<div id="bookingView">
+<section class="hero"><div class="hero-inner"><div><div class="tag">THE APPOINTMENT</div><h1>Make time<br>for you.</h1><p>A moment to reset. Find the service and time that fit, then review your visit in one simple flow.</p></div><div class="stamp" aria-hidden="true">care<br> &amp; craft<br> / 04</div></div></section>
+<div class="container">
+<div class="steps" aria-label="Booking steps"><span><strong>01</strong> Choose service</span><i aria-hidden="true"></i><span><strong>02</strong> Select a slot</span><i aria-hidden="true"></i><span><strong>03</strong> Review &amp; book</span></div>
+<div class="grid"><div>
+<section class="card" aria-labelledby="serviceTitle"><div class="tag">01 / SERVICE</div><h2 id="serviceTitle" class="section-title">What are you looking for?</h2><p class="subtle">Explore the fictional service menu.</p><div id="serviceList" class="services" aria-label="Select a service"></div></section>
+<section class="card" aria-labelledby="dateTitle"><div class="tag">02 / AVAILABILITY</div><h2 id="dateTitle" class="section-title">Make it yours.</h2><p class="subtle">Choose an example day and an available time.</p><div class="calendar-header"><b id="dateRange"></b><div class="calendar-buttons"><button id="prev" class="nav-button" type="button" aria-label="Previous example week">‹</button><button id="next" class="nav-button" type="button" aria-label="Next example week">›</button></div></div>
+<div id="dateList" class="dates" aria-label="Select an appointment day"></div>
+<div style="margin-top:22px"><h3>Available times</h3><div id="timeList" class="slots" aria-label="Select an appointment time"></div><p class="note">Dashed options are unavailable in this simulated schedule.</p></div></section></div>
+<aside class="card summary" aria-labelledby="reviewTitle"><div class="tag">03 / REVIEW</div><h2 id="reviewTitle">Your visit</h2><p class="subtle">Everything in one place.</p>
+<div class="selection"><span>SELECTED SERVICE</span><strong id="summaryService"></strong></div>
+<div class="row"><span>Date</span><strong id="summaryDate"></strong></div><div class="row"><span>Time</span><strong id="summaryTime">Choose a time</strong></div><div class="row"><span>Duration</span><strong id="summaryDuration"></strong></div>
+<div class="hr"></div><div class="row"><span>Example total</span><strong id="summaryPrice"></strong></div><div class="row"><span>Illustrative deposit (20%)</span><strong id="summaryDeposit" style="color:var(--accent)"></strong></div><div class="hr"></div>
+<label for="guest">Fictional demo guest</label><select class="field" id="guest"><option value="Guest 06">Guest 06</option><option value="Guest 07">Guest 07</option><option value="Guest 08">Guest 08</option></select>
+<button id="confirm" class="btn" type="button" disabled>Confirm simulated booking</button><p class="note">No personal details are required. No funds are collected. Changes remain in this page session only.</p>
+<div class="status-live" id="bookingStatus" aria-live="polite"></div><div id="confirmation" class="confirmation" role="status" hidden></div></aside>
+</div></div></div>
+<div id="staffView" class="admin" hidden><div class="workspace">
+<aside class="sidebar"><div class="tag">ATELIER 04</div><h2>Operations.</h2><button class="side-button" id="appointmentsNav" type="button" aria-current="page">Appointments</button><p>Example appointment management. Fictional schedule only.</p><hr><p>Staff workspace<br>Local demonstration</p></aside>
+<section class="workspace-main" aria-labelledby="staffTitle"><div class="admin-header"><div><div class="tag">STAFF WORKSPACE</div><h1 id="staffTitle" tabindex="-1">The day's flow.</h1><p>Review simulated appointments and update statuses.</p></div><button id="resetDemo" type="button" class="reset">Reset synthetic records</button></div>
+<div class="metrics" aria-label="Selected date sample counts"><div class="metric"><span>Appointments</span><strong id="metricAll">0</strong></div><div class="metric"><span>Pending</span><strong id="metricPending">0</strong></div><div class="metric"><span>Confirmed</span><strong id="metricConfirmed">0</strong></div><div class="metric"><span>Completed</span><strong id="metricCompleted">0</strong></div></div>
+<div class="table-card"><h2>Appointment agenda</h2><p class="note">Use the date and status filters to explore sample records.</p>
+<div class="controls"><div><label class="admin-label" for="staffDate">Example day</label><select class="field" id="staffDate"></select></div><div><label class="admin-label" for="statusFilter">Filter by status</label><select class="field" id="statusFilter"><option value="All">All statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></div></div>
+<div id="staffSchedule" class="schedule"></div><div class="status-live" aria-live="polite" id="staffStatus"></div>
+</div></section>
+</div></div>
+</main>
+<footer class="footer"><strong>Atelier 04</strong> · A fictional, anonymized portfolio demonstration by Samuele Giovanni Lana. No original project code, assets or client data are included.</footer>
+<script>
+'use strict';
+// All service names, dates, fees, identities and appointments are fictional.
+const services=[
+{id:'cut',name:'Cut & finish',duration:45,price:40},
+{id:'style',name:'Styling',duration:30,price:30},
+{id:'consult',name:'Colour consultation',duration:60,price:50}
+];
+const times=['09:00','10:15','11:30','13:30','14:45','16:00'];
+const statuses=['Pending','Confirmed','Completed','Cancelled'];
+const days=Array.from({length:14},(_,i)=>'2027-01-'+String(4+i).padStart(2,'0'));
+const toDate=key=>new Date(key+'T12:00:00Z');
+const dayLabel=key=>toDate(key).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const weekday=key=>toDate(key).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'});
+const closed=key=>toDate(key).getUTCDay()===0;
+const money=x=>'€'+Number(x).toFixed(2);
+const seed=[
+{id:1,date:'2027-01-08',time:'09:00',guest:'Guest 01',service:'cut',status:'Completed'},
+{id:2,date:'2027-01-08',time:'10:15',guest:'Guest 02',service:'consult',status:'Confirmed'},
+{id:3,date:'2027-01-08',time:'13:30',guest:'Guest 03',service:'style',status:'Pending'},
+{id:4,date:'2027-01-08',time:'16:00',guest:'Guest 04',service:'cut',status:'Confirmed'},
+{id:5,date:'2027-01-15',time:'09:00',guest:'Guest 05',service:'style',status:'Confirmed'}];
+let records=seed.map(r=>({...r}));
+let selectedService='cut',selectedDay='2027-01-08',selectedTime='',week=0,nextId=6,staffDay='2027-01-08';
+const $=id=>document.getElementById(id);
+const serviceBy=id=>services.find(s=>s.id===id);
+const isFree=(date,time)=>!closed(date)&&!records.some(r=>r.date===date&&r.time===time&&r.status!=='Cancelled');
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+function button(cls,txt,fn){const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b;}
+function updateSummary(){
+ const svc=serviceBy(selectedService);
+ $('summaryService').textContent=svc.name;
+ $('summaryDate').textContent=dayLabel(selectedDay);
+ $('summaryTime').textContent=selectedTime||'Choose a time';
+ $('summaryDuration').textContent=svc.duration+' min';
+ $('summaryPrice').textContent=money(svc.price);
+ $('summaryDeposit').textContent=money(svc.price*.2);
+ $('confirm').disabled=!selectedTime||!isFree(selectedDay,selectedTime);
+}
+function servicePicker(){
+ $('serviceList').replaceChildren(...services.map(s=>{
+  const b=button('service','',()=>{selectedService=s.id;document.querySelectorAll('.service').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.service===s.id)));$('confirmation').hidden=true;updateSummary();});
+  b.dataset.service=s.id;b.setAttribute('aria-pressed',String(selectedService===s.id));b.append(el('strong','',s.name),el('small','',s.duration+' min'),el('b','',money(s.price)));return b;
+ }));
+}
+function paintDays(focusDate){
+ const visible=days.slice(week*7,week*7+7);
+ $('dateRange').textContent=dayLabel(visible[0])+' — '+dayLabel(visible[6])+' 2027';
+ $('prev').disabled=week===0;$('next').disabled=week===1;
+ $('dateList').replaceChildren(...visible.map(date=>{
+  const b=button('date','',()=>{selectedDay=date;selectedTime='';$('confirmation').hidden=true;paintDays(date);paintTimes();updateSummary();$('bookingStatus').textContent='Selected '+dayLabel(date)+'. Choose a time.';});
+  b.dataset.date=date;b.disabled=closed(date);b.setAttribute('aria-pressed',String(selectedDay===date));b.setAttribute('aria-label',dayLabel(date)+(closed(date)?', closed':''));
+  b.append(el('small','',weekday(date)),el('span','',Number(date.slice(-2))));return b;
+ }));
+ if(focusDate){const target=Array.from($('dateList').children).find(n=>n.dataset.date===focusDate);target?.focus();}
+}
+function paintTimes(focusTime){
+ $('timeList').replaceChildren(...times.map(time=>{
+  const b=button('time',time,()=>{selectedTime=time;paintTimes(time);updateSummary();$('confirmation').hidden=true;$('bookingStatus').textContent='Selected '+time+'. Check your visit summary.';});
+  b.dataset.time=time;b.disabled=!isFree(selectedDay,time);b.setAttribute('aria-pressed',String(selectedTime===time));b.setAttribute('aria-label',time+(b.disabled?', unavailable':''));return b;
+ }));
+ if(focusTime){Array.from($('timeList').children).find(n=>n.dataset.time===focusTime)?.focus();}
+}
+function moveWeek(delta){week=Math.max(0,Math.min(1,week+delta));selectedDay=days[week*7];selectedTime='';$('confirmation').hidden=true;paintDays();paintTimes();updateSummary();$('bookingStatus').textContent='Selected example week. Choose an available time.';if($('prev').disabled)$('next').focus();else if($('next').disabled)$('prev').focus();}
+$('prev').addEventListener('click',()=>moveWeek(-1));$('next').addEventListener('click',()=>moveWeek(1));
+$('confirm').addEventListener('click',()=>{
+ if(!selectedTime||!isFree(selectedDay,selectedTime))return;
+ const appointment={id:nextId++,date:selectedDay,time:selectedTime,guest:$('guest').value,service:selectedService,status:'Pending'};
+ records.push(appointment);staffDay=selectedDay;$('staffDate').value=staffDay;
+ const box=$('confirmation');box.replaceChildren(el('strong','','Simulated booking created'),el('span','',appointment.guest+' • '+dayLabel(appointment.date)+' at '+appointment.time+' • Pending staff review. No external service was called.'));
+ const go=button('btn-secondary','View in staff workspace',()=>showView('staff'));box.append(document.createElement('br'),go);box.hidden=false;
+ $('bookingStatus').textContent='Appointment added to the local demonstration.';
+ selectedTime='';paintTimes();updateSummary();renderStaff();go.focus();
+});
+function renderStaff(focusId){
+ const all=records.filter(r=>r.date===staffDay);
+ $('metricAll').textContent=all.length;
+ for(const s of statuses.slice(0,3))$('metric'+s).textContent=all.filter(r=>r.status===s).length;
+ const filter=$('statusFilter').value;
+ const visible=all.filter(r=>filter==='All'||r.status===filter).sort((a,b)=>a.time.localeCompare(b.time));
+ if(visible.length===0){$('staffSchedule').replaceChildren(el('div','empty','No synthetic appointments match this selection.'));return;}
+ $('staffSchedule').replaceChildren(...visible.map(r=>{
+  const row=el('div','appointment'),time=el('time','',r.time),info=el('div'),lab=el('div','action');
+  info.append(el('strong','',r.guest),el('small','',serviceBy(r.service).name));
+  const select=el('select');select.id='status-'+r.id;const label=el('label','','Update status');label.htmlFor=select.id;
+  statuses.forEach(s=>{const option=el('option','',s);option.value=s;select.append(option);});select.value=r.status;
+  select.addEventListener('change',()=>{
+   // A cancelled slot can only be restored if it has not been filled by another record.
+   const conflict=records.some(a=>a.id!==r.id&&a.date===r.date&&a.time===r.time&&a.status!=='Cancelled');
+   if(select.value!=='Cancelled'&&conflict){select.value=r.status;$('staffStatus').textContent='Cannot restore this synthetic appointment because its slot is occupied.';return;}
+   r.status=select.value;$('staffStatus').textContent=r.guest+' updated to '+r.status+'.';
+   if(selectedTime&&!isFree(selectedDay,selectedTime))selectedTime='';
+   paintTimes();updateSummary();renderStaff(r.id);
+  });
+  lab.append(label,select);row.append(time,info,el('span','pill '+r.status,r.status),lab);return row;
+ }));
+ if(focusId){const target=$('status-'+focusId);if(target)target.focus();else $('statusFilter').focus();}
+}
+function initStaffDates(){days.filter(d=>!closed(d)).forEach(d=>{const option=el('option','',dayLabel(d));option.value=d;$('staffDate').append(option)});$('staffDate').value=staffDay;}
+$('staffDate').addEventListener('change',e=>{staffDay=e.target.value;renderStaff();});
+$('statusFilter').addEventListener('change',()=>renderStaff());
+$('appointmentsNav').addEventListener('click',()=>{$('staffDate').focus();});
+$('resetDemo').addEventListener('click',()=>{
+ records=seed.map(r=>({...r}));nextId=6;staffDay='2027-01-08';$('staffDate').value=staffDay;$('statusFilter').value='All';$('confirmation').hidden=true;
+ if(selectedTime&&!isFree(selectedDay,selectedTime))selectedTime='';paintTimes();updateSummary();renderStaff();$('staffStatus').textContent='Synthetic records restored to the initial example.';
+});
+function showView(which){
+ const staff=which==='staff';$('bookingView').hidden=staff;$('staffView').hidden=!staff;
+ $('bookingTab').setAttribute('aria-pressed',String(!staff));$('staffTab').setAttribute('aria-pressed',String(staff));
+ if(staff)renderStaff();window.scrollTo({top:0,behavior:'auto'});if(staff)$('staffTitle').focus();else $('bookingTab').focus();
+}
+$('bookingTab').addEventListener('click',()=>showView('booking'));
+$('staffTab').addEventListener('click',()=>showView('staff'));
+servicePicker();paintDays();paintTimes();updateSummary();initStaffDates();renderStaff();
+</script>
+</body>
+</html>
