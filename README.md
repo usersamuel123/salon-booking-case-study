@@ -1,4 +1,6 @@
 # Claudio HairStyle — salon appointment system
+
+**[Open the original frontend preview ↗](https://usersamuel123.github.io/salon-booking-case-study/)**
 **04 / Product engineering · original public-facing frontend**
 
 This portfolio repository presents the **original customer-facing React/Vite frontend**, compiled from the project rather than visually reconstructed. The original visual identity, layout, typography, public page content, responsive treatment, motion design and portfolio interactions are preserved. Only the public frontend build is published; the private development repository is not shared.
@@ -94,3 +96,5 @@ Original public-facing frontend by Samuele Giovanni Lana, adapted into a static 
 - [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study)
 - [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study)
 - [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study)
+
+[All original portfolio projects](https://github.com/usersamuel123/real-estate-platform-case-study/blob/main/PORTFOLIO.md)
